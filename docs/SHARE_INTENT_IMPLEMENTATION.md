@@ -183,6 +183,34 @@ For iOS, ensure your `app.json` includes:
 }
 ```
 
+#### iOS Native Steps
+
+The `expo-share-intent` plugin automatically creates a Share Extension, but you need to:
+
+1. **Generate iOS native project:**
+   ```bash
+   npx expo prebuild --clean --platform ios
+   ```
+
+2. **Build and run (not Expo Go):**
+   ```bash
+   npx expo run:ios
+   ```
+
+3. **Verify in Xcode:**
+   - Open `ios/*.xcworkspace` in Xcode
+   - Check that a `ShareExtension` target exists
+   - Verify `Info.plist` has `NSExtensionPointIdentifier` set to `com.apple.share-services`
+
+4. **Test:**
+   - Build on a physical device (recommended)
+   - Share content from Safari
+   - Your app should appear in the share menu
+
+**⚠️ Important:** Share Extensions require a development build. They do NOT work in Expo Go.
+
+For detailed iOS setup instructions, see [IOS_SHARE_SETUP.md](./IOS_SHARE_SETUP.md).
+
 ## Implementation Details
 
 ### Architecture Overview

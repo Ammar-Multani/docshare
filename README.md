@@ -16,6 +16,7 @@ For detailed implementation guide on share intent functionality, see:
 
 - **[Share Intent Implementation Guide](./docs/SHARE_INTENT_IMPLEMENTATION.md)** - Complete documentation
 - **[Quick Reference](./docs/SHARE_INTENT_QUICK_REFERENCE.md)** - Quick setup checklist and snippets
+- **[iOS Share Extension Setup](./docs/IOS_SHARE_SETUP.md)** - Native iOS configuration steps
 
 ## Getting Started
 
