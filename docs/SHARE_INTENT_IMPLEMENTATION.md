@@ -197,19 +197,29 @@ The `expo-share-intent` plugin automatically creates a Share Extension, but you 
    npx expo run:ios
    ```
 
-3. **Verify in Xcode:**
+3. **⚠️ CRITICAL: Update Share Extension Activation Rule**
+   
+   After prebuild, you **must** edit `ios/ShareExtension/ShareExtension-Info.plist` to update the activation rule. The default only supports web URLs. Update `NSExtensionActivationRule` to include:
+   - `NSExtensionActivationSupportsImageWithMaxCount` (50)
+   - `NSExtensionActivationSupportsFileWithMaxCount` (50)
+   - `NSExtensionActivationSupportsText` (true)
+   
+   Without this, your extension will only appear for web URLs, not images, files, or text.
+
+4. **Verify in Xcode:**
    - Open `ios/*.xcworkspace` in Xcode
    - Check that a `ShareExtension` target exists
-   - Verify `Info.plist` has `NSExtensionPointIdentifier` set to `com.apple.share-services`
+   - Verify `ShareExtension-Info.plist` has `NSExtensionPointIdentifier` set to `com.apple.share-services`
+   - Verify the activation rule includes support for images, files, and text
 
-4. **Test:**
+5. **Test:**
    - Build on a physical device (recommended)
-   - Share content from Safari
-   - Your app should appear in the share menu
+   - Share content from Safari, Photos, or Notes
+   - Your app should appear in the share menu for all content types
 
 **⚠️ Important:** Share Extensions require a development build. They do NOT work in Expo Go.
 
-For detailed iOS setup instructions, see [IOS_SHARE_SETUP.md](./IOS_SHARE_SETUP.md).
+For detailed iOS setup instructions including the activation rule fix, see [IOS_SHARE_SETUP.md](./IOS_SHARE_SETUP.md).
 
 ## Implementation Details
 

@@ -11,7 +11,8 @@ A quick checklist and code snippets for implementing share intent in future proj
 - [ ] Copy files: `types/share.ts`, `hooks/use-share-intent.ts`, `app/share.tsx`
 - [ ] Update `app/_layout.tsx` with `ShareIntentHandler` and share route
 - [ ] Prebuild: `npx expo prebuild --clean`
-- [ ] Verify `AndroidManifest.xml` has intent filters
+- [ ] **iOS Only:** Update `ios/ShareExtension/ShareExtension-Info.plist` activation rule (see IOS_SHARE_SETUP.md)
+- [ ] Verify `AndroidManifest.xml` has intent filters (Android)
 - [ ] Build: `npx expo run:android` or `npx expo run:ios`
 
 ## Essential Code Snippets
@@ -84,7 +85,8 @@ router.replace("/(tabs)");
 
 | Issue                 | Solution                                                      |
 | --------------------- | ------------------------------------------------------------- |
-| App not in share menu | Rebuild: `npx expo prebuild --clean && npx expo run:android`  |
+| App not in share menu | **iOS:** Update activation rule in `ShareExtension-Info.plist`<br>**Android:** Rebuild: `npx expo prebuild --clean && npx expo run:android` |
+| iOS: Only appears for URLs | Update `NSExtensionActivationRule` to include images, files, text (see IOS_SHARE_SETUP.md) |
 | Empty share screen    | Check logs, ensure `loadLastShareIntent()` is called          |
 | Navigation loop       | Clear intent in `handleGoHome()` and detect navigation away   |
 | Content URI errors    | Use `expo-file-system/legacy` and copy files to app directory |

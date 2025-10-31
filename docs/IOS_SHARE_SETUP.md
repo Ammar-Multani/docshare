@@ -46,7 +46,42 @@ After prebuild, check that the Share Extension was created:
    - Your main app target (e.g., `docshare`)
    - A Share Extension target (e.g., `ShareExtension` - the name you specified in `app.json`)
 
-### 4. Verify Configuration (If Needed)
+### 4. ⚠️ IMPORTANT: Update Share Extension Activation Rule
+
+**Critical Step:** The `expo-share-intent` plugin creates a Share Extension with a default activation rule that only supports web URLs. To make your extension appear for images, text, and files, you **must** update the activation rule.
+
+**After running `npx expo prebuild`, edit `ios/ShareExtension/ShareExtension-Info.plist`:**
+
+Find the `NSExtensionActivationRule` dictionary and update it to:
+
+```xml
+<key>NSExtensionActivationRule</key>
+<dict>
+  <key>NSExtensionActivationSupportsImageWithMaxCount</key>
+  <integer>50</integer>
+  <key>NSExtensionActivationSupportsMovieWithMaxCount</key>
+  <integer>50</integer>
+  <key>NSExtensionActivationSupportsFileWithMaxCount</key>
+  <integer>50</integer>
+  <key>NSExtensionActivationSupportsWebURLWithMaxCount</key>
+  <integer>1</integer>
+  <key>NSExtensionActivationSupportsWebPageWithMaxCount</key>
+  <integer>1</integer>
+  <key>NSExtensionActivationSupportsText</key>
+  <true/>
+</dict>
+```
+
+This ensures your extension appears in the share menu for:
+- ✅ Images (up to 50)
+- ✅ Videos (up to 50)
+- ✅ Files (up to 50)
+- ✅ URLs and web pages
+- ✅ Text content
+
+**Note:** If you run `npx expo prebuild --clean` again, this file will be regenerated and you'll need to update the activation rule again. Consider keeping a backup or adding this to a post-prebuild script.
+
+### 5. Verify Configuration (If Needed)
 
 The plugin should have automatically configured everything, but you can verify:
 
@@ -61,9 +96,9 @@ The `NSExtension` dictionary should be configured with:
 #### Check Bundle Identifier:
 
 - Main app: `com.aamultani.docshare` (or your bundle ID)
-- Share Extension: `com.aamultani.docshare.ShareExtension` (should be `<main-app-id>.ShareExtension`)
+- Share Extension: `com.aamultani.docshare.share-extension` (should be `<main-app-id>.share-extension`)
 
-### 5. Enable App Groups (If Needed)
+### 6. Enable App Groups (If Needed)
 
 If you need to share data between the main app and Share Extension (optional, but recommended):
 
@@ -74,9 +109,9 @@ If you need to share data between the main app and Share Extension (optional, bu
 
 5. Repeat for the **Share Extension target** with the same App Group name
 
-**Note:** This is optional - the `expo-share-intent` plugin may handle data sharing differently.
+**Note:** This is already configured by the `expo-share-intent` plugin with the App Group `group.com.aamultani.docshare` (or your configured group).
 
-### 6. Test the Share Extension
+### 7. Test the Share Extension
 
 1. Build and install the app on a physical device (Share Extensions work best on real devices)
 2. Open Safari (or any app with share functionality)
@@ -96,8 +131,15 @@ ls -la ios/ShareExtension/
 
 **Check 2: Verify Info.plist configuration**
 
-- Open `ios/ShareExtension/Info.plist` in Xcode
+- Open `ios/ShareExtension/ShareExtension-Info.plist` (or view as source code)
 - Ensure `NSExtensionPointIdentifier` is set to `com.apple.share-services`
+- **CRITICAL:** Verify `NSExtensionActivationRule` includes support for images, files, and text (not just web URLs)
+- The activation rule should have:
+  - `NSExtensionActivationSupportsImageWithMaxCount`
+  - `NSExtensionActivationSupportsFileWithMaxCount`
+  - `NSExtensionActivationSupportsText`
+  
+  If these are missing, your extension will only appear for web URLs. See step 4 above.
 
 **Check 3: Clean and rebuild**
 
@@ -193,10 +235,13 @@ This configuration tells the plugin to:
 ## Summary Checklist
 
 - [ ] Run `npx expo prebuild --clean --platform ios`
+- [ ] **Update `ios/ShareExtension/ShareExtension-Info.plist` activation rule** (see step 4)
 - [ ] Verify Share Extension target exists in Xcode
 - [ ] Build with `npx expo run:ios` (not Expo Go)
 - [ ] Test sharing from Safari to your app
-- [ ] Verify app appears in share menu
+- [ ] Test sharing an image from Photos app
+- [ ] Test sharing text from Notes app
+- [ ] Verify app appears in share menu for all content types
 
 ## Next Steps
 
