@@ -1,4 +1,41 @@
-# Welcome to your Expo app 👋
+# DocShare App
+
+A React Native app built with Expo that supports receiving shared content (images, text, URLs, files) from external applications.
+
+## Features
+
+- ✅ Receive shared content from external apps
+- ✅ Support for images, text, URLs, and files
+- ✅ Works on Android and iOS
+- ✅ Automatic navigation to share screen
+- ✅ Clean navigation back to app
+
+## Documentation
+
+For detailed implementation guide on share intent functionality, see:
+
+- **[Share Intent Implementation Guide](./docs/SHARE_INTENT_IMPLEMENTATION.md)** - Complete documentation
+- **[Quick Reference](./docs/SHARE_INTENT_QUICK_REFERENCE.md)** - Quick setup checklist and snippets
+
+## Getting Started
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npx expo start
+
+# Run on Android (requires development build for share intent)
+npx expo run:android
+
+# Run on iOS (requires development build for share intent)
+npx expo run:ios
+```
+
+**Note:** Share Intent functionality requires a development build and does not work in Expo Go.
+
+## Welcome to your Expo app 👋
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
